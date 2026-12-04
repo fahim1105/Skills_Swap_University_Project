@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+=================================================================================
+CENTRAL THEME & FONT DEFINITIONS
+This is the SINGLE central theme and font file for the entire Skill Swap platform.
+Rule 2 & 3:
+- Font is defined once here (--font-family) and applied globally.
+- All colors are defined here under [data-theme="light"] and [data-theme="dark"].
+- Modifying values in this file updates the entire site's palette and typography.
+=================================================================================
+*/
+
+:root {
+  /* Central font configuration: Clean, modern, highly legible humanist sans */
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family);
+}
+
+/* Light Theme: Calm, academic, contemporary palette with deep indigo and crisp teal */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Primary: Calm deep indigo - primary action buttons, key brand elements, active indicators */
+  --p: 52% 0.209 272;
+  --pc: 100% 0 0;
+
+  /* Secondary: Balanced teal-cyan - secondary badges, complementary tags, filter pills */
+  --s: 67% 0.155 220;
+  --sc: 100% 0 0;
+
+  /* Accent: Warm amber - skill level highlights, star ratings, notices */
+  --a: 73% 0.17 68;
+  --ac: 100% 0 0;
+
+  /* Neutral: Rich slate - contrast badges, footer chrome, high-emphasis text */
+  --n: 28% 0.04 257;
+  --nc: 98% 0.005 248;
+
+  /* Base-100: Pure white - primary page background and high-elevation modals */
+  --b1: 100% 0 0;
+
+  /* Base-200: Cool soft off-white - cards, table headers, alternating sections */
+  --b2: 97% 0.007 248;
+
+  /* Base-300: Subtle border slate - dividing lines, input borders, card outlines */
+  --b3: 92% 0.013 255;
+
+  /* Base-content: Rich dark slate - optimal readability for body copy and headings */
+  --bc: 21% 0.042 265;
+
+  /* Semantic feedback colors */
+  --in: 67% 0.155 220;
+  --inc: 100% 0 0;
+  --su: 68% 0.17 160;
+  --suc: 100% 0 0;
+  --wa: 73% 0.17 68;
+  --wac: 100% 0 0;
+  --er: 63% 0.237 25;
+  --erc: 100% 0 0;
+
+  --rounded-box: 0.75rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 9999px;
+  --animation-btn: 0.2s;
+  --animation-input: 0.2s;
+}
+
+/* Dark Theme: Deep midnight slate with vibrant periwinkle and soft cyan */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Primary: Vibrant periwinkle - high contrast for dark backgrounds */
+  --p: 66% 0.19 268;
+  --pc: 100% 0 0;
+
+  /* Secondary: Soft luminous cyan - dark mode secondary tags and chips */
+  --s: 75% 0.13 222;
+  --sc: 16% 0.03 260;
+
+  /* Accent: Warm radiant amber - notifications and ratings */
+  --a: 82% 0.14 75;
+  --ac: 16% 0.03 260;
+
+  /* Neutral: Deep midnight navy - sidebars, elevated headers */
+  --n: 18% 0.03 260;
+  --nc: 95% 0.01 260;
+
+  /* Base-100: Midnight deep navy/black - restful dark background */
+  --b1: 15% 0.025 260;
+
+  /* Base-200: Elevated dark container slate - cards, modals, lists */
+  --b2: 20% 0.03 260;
+
+  /* Base-300: Subtle divider lines and dark input borders */
+  --b3: 27% 0.035 260;
+
+  /* Base-content: Soft high-legibility light slate - crisp dark text */
+  --bc: 96% 0.01 260;
+
+  /* Semantic feedback colors */
+  --in: 75% 0.13 222;
+  --inc: 16% 0.03 260;
+  --su: 68% 0.17 160;
+  --suc: 100% 0 0;
+  --wa: 82% 0.14 75;
+  --wac: 16% 0.03 260;
+  --er: 63% 0.237 25;
+  --erc: 100% 0 0;
+
+  --rounded-box: 0.75rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 9999px;
+  --animation-btn: 0.2s;
+  --animation-input: 0.2s;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--fallback-b1, oklch(var(--b1) / 1));
+  color: var(--fallback-bc, oklch(var(--bc) / 1));
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbars matching theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fallback-b3, oklch(var(--b3) / 0.8));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fallback-n, oklch(var(--n) / 0.5));
+}

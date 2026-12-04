@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (keep .env.example)
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Sensitive Firebase Admin SDK service account keys
+server/config/serviceAccountKey.json
+client/src/asset/skillsswap-SDK.json
+
+# Build outputs & Vercel
+dist/
+build/
+client/dist/
+.vercel/
+server/.vercel/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
